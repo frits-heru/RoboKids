@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebook RoboKids Indonesia - Panduan Praktis Robotika & Coding Anak</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        brand: {
+                            sky: '#0284C7',
+                            indigo: '#4F46E5',
+                            yellow: '#FACC15',
+                            orange: '#F97316',
+                            green: '#10B981',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(-3deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(-1deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 3D Ebook Mockup Styling */
+        .book-perspective {
+            perspective: 1200px;
+        }
+        .book-3d {
+            transform: rotateY(-18deg) rotateX(6deg);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            box-shadow: -20px 25px 40px -10px rgba(15, 23, 42, 0.35),
+                        -4px 0 0 0 #0369a1,
+                        -8px 0 0 0 #e2e8f0,
+                        -12px 0 0 0 #cbd5e1,
+                        -16px 0 0 0 #0369a1;
+        }
+        .book-3d:hover {
+            transform: rotateY(-8deg) rotateX(2deg) translateY(-6px);
+        }
+        /* Smooth FAQ Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out;
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        /* Dot background pattern */
+        .bg-dots {
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-white text-navy antialiased selection:bg-amber-200 selection:text-navy">
+
+    <!-- 1. Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-sky to-brand-indigo flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="bot" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-black text-xl sm:text-2xl leading-none tracking-tight text-navy">
+                            Robo<span class="text-brand-sky">Kids</span>
+                        </span>
+                        <span class="text-[10px] font-bold tracking-widest uppercase text-brand-indigo">Ebook Series</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 font-semibold text-slate-600 text-sm">
+                    <a href="#tentang" class="hover:text-brand-sky transition-colors">Tentang Ebook</a>
+                    <a href="#materi" class="hover:text-brand-sky transition-colors">Isi Materi</a>
+                    <a href="#bonus" class="hover:text-brand-sky transition-colors">Bonus</a>
+                    <a href="#testimoni" class="hover:text-brand-sky transition-colors">Testimoni</a>
+                    <a href="#faq" class="hover:text-brand-sky transition-colors">FAQ</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openCheckoutModal()" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-orange-200 hover:shadow-orange-300 transition-all hover:-translate-y-0.5">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        Beli Sekarang
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#tentang" class="block font-semibold text-slate-700 py-2 px-3 rounded-xl hover:bg-sky-50">Tentang Ebook</a>
+            <a href="#materi" class="block font-semibold text-slate-700 py-2 px-3 rounded-xl hover:bg-sky-50">Isi Materi</a>
+            <a href="#bonus" class="block font-semibold text-slate-700 py-2 px-3 rounded-xl hover:bg-sky-50">Bonus</a>
+            <a href="#testimoni" class="block font-semibold text-slate-700 py-2 px-3 rounded-xl hover:bg-sky-50">Testimoni</a>
+            <a href="#faq" class="block font-semibold text-slate-700 py-2 px-3 rounded-xl hover:bg-sky-50">FAQ</a>
+            <button onclick="openCheckoutModal()" class="w-full mt-2 bg-gradient-to-r from-brand-orange to-amber-500 text-white font-extrabold py-3 rounded-2xl shadow-md">
+                Beli Sekarang - Rp79.000
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-sky-50 via-indigo-50/40 to-white pt-10 pb-20 lg:pt-16 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copywriting -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5 border border-emerald-200">
+                        <i data-lucide="zap" class="w-4 h-4 fill-emerald-500 text-emerald-500"></i>
+                        Ebook Best Seller • Edisi Revisi Lengkap
+                    </div>
+                    <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.15] text-navy mb-5">
+                        Jadikan Anak Anda <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-sky to-brand-indigo">Pencipta Teknologi</span>, Bukan Sekadar Pengguna Gadget!
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-7 max-w-2xl mx-auto lg:mx-0">
+                        Panduan praktis belajar <strong>robotika & coding</strong> di rumah untuk anak usia <strong>6–14 tahun</strong>. Dilengkapi ilustrasi warna-warni, bahasa ramah anak, dan proyek seru dari bahan sederhana!
+                    </p>
+
+                    <!-- Price Promo Badge -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 bg-white border-2 border-amber-200 rounded-2xl px-5 py-3 mb-7 shadow-sm">
+                        <span class="bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase">Hemat 60%</span>
+                        <span class="text-slate-400 line-through font-semibold text-base">Rp199.000</span>
+                        <span class="font-display font-black text-2xl sm:text-3xl text-brand-orange">Rp79.000</span>
+                        <span class="text-xs text-slate-500 font-medium">(Akses Selamanya)</span>
+                    </div>
+
+                    <!-- Primary CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+                        <button onclick="openCheckoutModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl shadow-orange-200 hover:shadow-orange-300 transition-all hover:-translate-y-1">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            Dapatkan Ebook Sekarang
+                        </button>
+                        <a href="#materi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy font-bold text-base px-7 py-4 rounded-2xl border-2 border-slate-200 transition-all">
+                            <i data-lucide="book-open" class="w-5 h-5 text-brand-sky"></i>
+                            Intip Isi Materi
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-semibold text-slate-600">
+                        <div class="flex items-center gap-2">
+                            <div class="flex text-brand-yellow">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span><strong>4.9/5</strong> Rating</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4 text-brand-sky"></i>
+                            <span><strong>1.500+</strong> Orang Tua Sudah Download</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="file-check" class="w-4 h-4 text-emerald-500"></i>
+                            <span>PDF Full Color (120+ Hal)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 3D Ebook Mockup -->
+                <div class="lg:col-span-5 flex justify-center items-center py-6 book-perspective">
+                    <div class="relative animate-float">
+                        <!-- Promo sticker -->
+                        <div class="absolute -top-5 -right-5 z-20 w-20 h-20 rounded-full bg-brand-yellow border-4 border-white shadow-xl flex flex-col items-center justify-center text-navy leading-none rotate-12">
+                            <span class="text-[10px] font-bold uppercase">Diskon</span>
+                            <span class="font-display font-black text-xl">60%</span>
+                        </div>
+
+                        <!-- 3D Book Cover -->
+                        <div class="book-3d w-72 sm:w-80 h-[26rem] sm:h-[29rem] rounded-r-3xl rounded-l-md bg-gradient-to-br from-brand-sky via-blue-600 to-brand-indigo p-6 flex flex-col justify-between text-white relative overflow-hidden border border-white/20">
+                            <!-- Background decorations -->
+                            <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-cyan-300/20 blur-xl"></div>
+                            <div class="absolute -left-10 bottom-10 w-36 h-36 rounded-full bg-amber-300/20 blur-xl"></div>
+
+                            <!-- Book Top -->
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-white/20 backdrop-blur text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">Panduan Usia 6–14 Th</span>
+                                    <i data-lucide="cpu" class="w-5 h-5 text-brand-yellow"></i>
+                                </div>
+                                <h2 class="font-display font-black text-3xl sm:text-4xl leading-none tracking-tight drop-shadow">
+                                    Robo<span class="text-brand-yellow">Kids</span>
+                                </h2>
+                                <p class="text-sky-100 font-bold text-sm tracking-widest uppercase mt-1">Indonesia</p>
+                            </div>
+
+                            <!-- Center Robot Graphic -->
+                            <div class="relative z-10 my-auto flex justify-center">
+                                <div class="w-36 h-36 rounded-3xl bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-inner">
+                                    <i data-lucide="bot" class="w-24 h-24 text-brand-yellow drop-shadow-lg"></i>
+                                </div>
+                            </div>
+
+                            <!-- Book Bottom -->
+                            <div class="relative z-10">
+                                <p class="font-display font-extrabold text-base sm:text-lg leading-snug mb-2">
+                                    Buku Pintar Robotika & Coding Seru di Rumah
+                                </p>
+                                <div class="flex items-center justify-between text-[11px] text-sky-100 font-semibold border-t border-white/20 pt-3">
+                                    <span>120+ Halaman Full Color</span>
+                                    <span>+ Bonus Video</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Problem & Solution Section -->
+    <section id="tentang" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-indigo font-extrabold text-sm tracking-wider uppercase">Mengapa Ebook Ini Penting?</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-navy mt-2 mb-4">
+                    Ubah Waktu Layar Menjadi Waktu Berkarya
+                </h2>
+                <p class="text-slate-600">Bantu si kecil beralih dari kebiasaan pasif di depan gadget menjadi anak yang kreatif, kritis, dan siap menghadapi masa depan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- Problem Card -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-rose-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center">
+                            <i data-lucide="smartphone-nfc" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-rose-500 tracking-wider">Kondisi Saat Ini</span>
+                            <h3 class="font-display font-black text-xl text-navy">Pasif Main Gadget</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 text-slate-600 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+                            <span>Kecanduan scroll video & main game tanpa batas waktu.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+                            <span>Mudah bosan dan kurang terlatih memecahkan masalah nyata.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+                            <span>Orang tua bingung mencari aktivitas edukatif yang seru di rumah.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution Card -->
+                <div class="bg-gradient-to-br from-emerald-50 to-sky-50 rounded-3xl p-8 border-2 border-emerald-200 shadow-lg">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-md">
+                            <i data-lucide="rocket" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-emerald-600 tracking-wider">Dengan RoboKids</span>
+                            <h3 class="font-display font-black text-xl text-navy">Aktif Berkreasi Teknologi</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 text-slate-700 font-medium text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            <span>Membuat proyek robotika sederhana di rumah tanpa alat mahal.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            <span>Melatih logika, kreativitas, dan rasa percaya diri sejak dini.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            <span>Panduan langkah demi langkah yang mudah didampingi orang tua.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Apa Saja Isi Ebooknya (Curriculum / Chapters Preview) -->
+    <section id="materi" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-sky font-extrabold text-sm tracking-wider uppercase">Preview Daftar Isi</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-navy mt-2 mb-4">
+                    6 Bab Seru Penuh Praktik & Ilustrasi
+                </h2>
+                <p class="text-slate-600">Disusun secara bertahap agar anak mudah paham dari dasar hingga bisa membuat proyek pertamanya.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Bab 1 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-brand-sky hover:shadow-xl transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-sky-100 text-brand-sky font-extrabold text-xs px-3 py-1 rounded-full">BAB 01</span>
+                        <i data-lucide="brain" class="w-6 h-6 text-brand-sky group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-navy mb-2">Pengenalan Logika & Sensor</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Cara kerja "otak" dan "panca indera" robot dijelaskan dengan analogi sehari-hari yang mudah dipahami anak.</p>
+                </div>
+
+                <!-- Bab 2 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-brand-orange hover:shadow-xl transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-orange-100 text-brand-orange font-extrabold text-xs px-3 py-1 rounded-full">BAB 02</span>
+                        <i data-lucide="wrench" class="w-6 h-6 text-brand-orange group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-navy mb-2">Membuat Robot Sikat Gigi</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Proyek pertama yang super seru! Merakit robot mini yang bisa bergerak dan bergetar dari barang bekas di rumah.</p>
+                </div>
+
+                <!-- Bab 3 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-brand-yellow hover:shadow-xl transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-amber-100 text-amber-700 font-extrabold text-xs px-3 py-1 rounded-full">BAB 03</span>
+                        <i data-lucide="lightbulb" class="w-6 h-6 text-amber-500 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-navy mb-2">Proyek Lampu Otomatis</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Belajar rangkaian listrik sederhana aman untuk anak: membuat lampu yang menyala otomatis saat ruangan gelap.</p>
+                </div>
+
+                <!-- Bab 4 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-brand-indigo hover:shadow-xl transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-indigo-100 text-brand-indigo font-extrabold text-xs px-3 py-1 rounded-full">BAB 04</span>
+                        <i data-lucide="code-2" class="w-6 h-6 text-brand-indigo group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-navy mb-2">Coding Visual Menyenangkan</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Mengenal dasar pemrograman blok (seperti menyusun puzzle) agar anak paham algoritma tanpa pusing mengetik kode.</p>
+                </div>
+
+                <!-- Bab 5 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-emerald-500 hover:shadow-xl transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-emerald-100 text-emerald-700 font-extrabold text-xs px-3 py-1 rounded-full">BAB 05</span>
+                        <i data-lucide="gamepad-2" class="w-6 h-6 text-emerald-500 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-navy mb-2">Bikin Game Interaktif Sendiri</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Panduan langkah demi langkah membuat game tangkap bintang sederhana yang bisa langsung dimainkan bersama keluarga.</p>
+                </div>
+
+                <!-- Bab 6 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-rose-400 hover:shadow-xl transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-rose-100 text-rose-600 font-extrabold text-xs px-3 py-1 rounded-full">BAB 06</span>
+                        <i data-lucide="trophy" class="w-6 h-6 text-rose-500 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-navy mb-2">Tantangan & Proyek Akhir</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Ide proyek lanjutan untuk mengasah kreativitas serta panduan bagi orang tua dalam mendukung minat teknologi anak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Bonus Eksklusif -->
+    <section id="bonus" class="py-20 bg-gradient-to-br from-navy via-slate-900 to-indigo-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 bg-brand-yellow text-navy font-extrabold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
+                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> Spesial Hari Ini
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl mb-4">
+                    3 Bonus Eksklusif Gratis Jika Beli Sekarang!
+                </h2>
+                <p class="text-slate-300">Senilai total Rp150.000 — langsung Anda dapatkan bersama Ebook tanpa biaya tambahan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Bonus 1 -->
+                <div class="bg-white/10 backdrop-blur rounded-3xl p-7 border border-white/15 hover:bg-white/15 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-navy flex items-center justify-center mb-5">
+                        <i data-lucide="printer" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-xs font-bold text-brand-yellow uppercase tracking-wider mb-1">Bonus #1 • Nilai Rp50.000</div>
+                    <h3 class="font-display font-extrabold text-xl mb-2">Template Printable Aktivitas</h3>
+                    <p class="text-slate-300 text-sm">Lembar kerja logika, labirin coding, dan kartu tantangan yang bisa langsung dicetak untuk aktivitas bebas layar.</p>
+                </div>
+
+                <!-- Bonus 2 -->
+                <div class="bg-white/10 backdrop-blur rounded-3xl p-7 border border-white/15 hover:bg-white/15 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-400 text-navy flex items-center justify-center mb-5">
+                        <i data-lucide="play-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1">Bonus #2 • Nilai Rp65.000</div>
+                    <h3 class="font-display font-extrabold text-xl mb-2">Video Tutorial Singkat</h3>
+                    <p class="text-slate-300 text-sm">Akses video demonstrasi perakitan proyek robot sederhana agar anak lebih mudah mengikuti setiap langkahnya.</p>
+                </div>
+
+                <!-- Bonus 3 -->
+                <div class="bg-white/10 backdrop-blur rounded-3xl p-7 border border-white/15 hover:bg-white/15 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-400 text-navy flex items-center justify-center mb-5">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">Bonus #3 • Nilai Rp35.000</div>
+                    <h3 class="font-display font-extrabold text-xl mb-2">Komunitas Orang Tua</h3>
+                    <p class="text-slate-300 text-sm">Bergabung di grup diskusi eksklusif untuk berbagi hasil karya anak, tanya jawab, dan update tips edukasi teknologi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Testimoni Orang Tua -->
+    <section id="testimoni" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-orange font-extrabold text-sm tracking-wider uppercase">Testimoni Asli</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-navy mt-2 mb-4">
+                    Apa Kata Orang Tua di Indonesia?
+                </h2>
+                <p class="text-slate-600">Ribuan keluarga sudah mulai membangun kebiasaan belajar teknologi yang menyenangkan di rumah.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimoni 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-brand-yellow mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">"Bahasa di ebooknya gampang banget dipahami anakku yang umur 8 tahun. Weekend kemarin kami berhasil bikin Robot Sikat Gigi bareng, dia senang sekali dan lupa sama HP!"</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-sky-100 text-brand-sky font-extrabold flex items-center justify-center">R</div>
+                        <div>
+                            <p class="font-bold text-sm text-navy">Bunda Rina</p>
+                            <p class="text-xs text-slate-500">Jakarta • Ibu dari Arka (8 Th)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-brand-yellow mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">"Harganya sangat terjangkau untuk isi sekomplit ini. Apalagi bonus printable aktivitasnya langsung saya cetak buat menemani liburan sekolah anak."</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 font-extrabold flex items-center justify-center">B</div>
+                        <div>
+                            <p class="font-bold text-sm text-navy">Ayah Budi</p>
+                            <p class="text-xs text-slate-500">Surabaya • Ayah dari Naya (10 Th)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-brand-yellow mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-6">"Ilustrasinya cerah dan step-by-step-nya rapi. Saya yang nggak punya latar belakang IT pun bisa ikut mendampingi anak belajar coding visual dengan nyaman."</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 font-extrabold flex items-center justify-center">S</div>
+                        <div>
+                            <p class="font-bold text-sm text-navy">Bunda Sari</p>
+                            <p class="text-xs text-slate-500">Bandung • Ibu dari Rafi (12 Th)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pricing & Urgency Box -->
+    <section id="harga" class="py-20 bg-white bg-dots">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] border-4 border-brand-sky shadow-2xl overflow-hidden">
+                <!-- Urgency Countdown Bar -->
+                <div class="bg-gradient-to-r from-brand-sky to-brand-indigo text-white py-4 px-6 text-center">
+                    <p class="text-xs sm:text-sm font-bold uppercase tracking-wider mb-1">Promo Spesial Berakhir Dalam:</p>
+                    <div class="flex justify-center items-center gap-2 font-display font-black text-2xl sm:text-3xl tracking-widest">
+                        <span id="timer-hours" class="bg-white/20 px-3 py-1 rounded-xl">01</span>
+                        <span>:</span>
+                        <span id="timer-minutes" class="bg-white/20 px-3 py-1 rounded-xl">59</span>
+                        <span>:</span>
+                        <span id="timer-seconds" class="bg-white/20 px-3 py-1 rounded-xl">59</span>
+                    </div>
+                </div>
+
+                <!-- Offer Details -->
+                <div class="p-8 sm:p-10 text-center">
+                    <h3 class="font-display font-black text-2xl sm:text-3xl text-navy mb-2">Paket Lengkap Ebook RoboKids</h3>
+                    <p class="text-slate-500 text-sm mb-6">Sekali bayar, akses selamanya untuk seluruh keluarga.</p>
+
+                    <div class="mb-8">
+                        <p class="text-slate-400 line-through font-bold text-lg">Rp199.000</p>
+                        <div class="flex items-baseline justify-center gap-2">
+                            <span class="font-display font-black text-5xl sm:text-6xl text-brand-orange">Rp79.000</span>
+                        </div>
+                        <span class="inline-block mt-2 bg-emerald-100 text-emerald-700 font-extrabold text-xs px-3 py-1 rounded-full">Hemat Rp120.000 Hari Ini!</span>
+                    </div>
+
+                    <ul class="text-left max-w-md mx-auto space-y-3 text-sm sm:text-base font-medium text-slate-700 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                            <span>Ebook RoboKids Indonesia (120+ Hal PDF Full Color)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                            <span>Bonus Template Printable Aktivitas Anak</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                            <span>Bonus Video Tutorial Singkat Perakitan</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                            <span>Bonus Akses Komunitas Orang Tua</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="openCheckoutModal()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg shadow-xl shadow-orange-200 hover:shadow-orange-300 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Beli Sekarang – Rp79.000
+                    </button>
+
+                    <!-- Guarantee Badge -->
+                    <div class="mt-6 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl py-3 px-4">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                        <span><strong>Garansi Uang Kembali 7 Hari</strong> jika ebook tidak bermanfaat untuk anak Anda.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ Section -->
+    <section id="faq" class="py-20 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-sky font-extrabold text-sm tracking-wider uppercase">Pertanyaan Umum</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-navy mt-2">FAQ</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden active">
+                    <button class="faq-trigger w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:text-brand-sky transition-colors">
+                        <span>Apakah anak harus punya laptop untuk belajar?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Tidak wajib! Ebook ini bisa dibaca di HP atau tablet. Bab 1 hingga Bab 3 sepenuhnya berisi aktivitas praktik tanpa layar. Laptop/tablet hanya disarankan saat masuk ke bab coding visual dan pembuatan game.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <button class="faq-trigger w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:text-brand-sky transition-colors">
+                        <span>Bagaimana cara download ebook setelah bayar?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Setelah pembayaran terkonfirmasi, link download PDF Ebook beserta seluruh bonus eksklusif akan langsung dikirimkan ke Email dan nomor WhatsApp yang Anda daftarkan.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <button class="faq-trigger w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:text-brand-sky transition-colors">
+                        <span>Ebook ini cocok untuk anak umur berapa?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Sangat cocok untuk anak usia 6 hingga 14 tahun. Untuk usia 6–8 tahun disarankan didampingi orang tua saat membaca dan merakit proyek.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <button class="faq-trigger w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:text-brand-sky transition-colors">
+                        <span>Apakah perlu membeli alat robotika yang mahal?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <p class="pb-5">Tidak perlu! Semua proyek awal di ebook ini menggunakan bahan sederhana yang mudah ditemukan di rumah atau toko alat tulis dengan biaya sangat terjangkau.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="bg-navy text-slate-300 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-10 border-b border-slate-800">
+                <div class="text-center md:text-left">
+                    <a href="#" class="inline-flex items-center gap-2 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-sky to-brand-indigo flex items-center justify-center text-white">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-black text-xl text-white">Robo<span class="text-brand-yellow">Kids</span> Indonesia</span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-sm">Membantu orang tua Indonesia menumbuhkan minat sains, robotika, dan coding anak dengan cara yang seru.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-5 text-sm">
+                    <a href="mailto:halo@robokids.id" class="flex items-center gap-2 hover:text-brand-yellow transition-colors">
+                        <i data-lucide="mail" class="w-4 h-4"></i> halo@robokids.id
+                    </a>
+                    <a href="#" class="flex items-center gap-2 hover:text-brand-yellow transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4"></i> +62 812-3456-7890
+                    </a>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-orange flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500 flex items-center justify-center transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-xs text-slate-500 pt-8">
+                &copy; 2027 RoboKids Indonesia. Seluruh hak cipta dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 10. Modal Checkout Interaktif -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden relative animate-[fadeIn_0.2s_ease-out]">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-brand-sky to-brand-indigo px-6 py-5 text-white flex justify-between items-center">
+                <div>
+                    <h3 class="font-display font-black text-xl">Form Pemesanan Ebook</h3>
+                    <p class="text-xs text-sky-100">Total Bayar: <strong class="text-brand-yellow">Rp79.000</strong> (Diskon 60%)</p>
+                </div>
+                <button onclick="closeCheckoutModal()" aria-label="Tutup" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Form Body -->
+            <div class="p-6">
+                <form id="checkout-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1" for="fullName">Nama Lengkap *</label>
+                        <input type="text" id="fullName" required placeholder="Contoh: Bunda Rina" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-sky focus:ring-4 focus:ring-sky-100 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1" for="email">Email Pengiriman Ebook *</label>
+                        <input type="email" id="email" required placeholder="contoh@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-sky focus:ring-4 focus:ring-sky-100 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1" for="whatsapp">Nomor WhatsApp *</label>
+                        <input type="tel" id="whatsapp" required placeholder="0812xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-sky focus:ring-4 focus:ring-sky-100 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy mb-1.5">Metode Pembayaran *</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="QRIS (GoPay/OVO/Dana/m-Banking)" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-sky peer-checked:bg-sky-50 text-center text-xs font-bold text-navy transition-all">
+                                    <i data-lucide="qr-code" class="w-5 h-5 mx-auto mb-1 text-brand-sky"></i>
+                                    QRIS Instan
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="Transfer Bank (BCA/Mandiri/BRI)" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-sky peer-checked:bg-sky-50 text-center text-xs font-bold text-navy transition-all">
+                                    <i data-lucide="landmark" class="w-5 h-5 mx-auto mb-1 text-brand-indigo"></i>
+                                    Transfer Bank
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 mt-2 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-sm shadow-lg shadow-orange-200 transition-all">
+                        Konfirmasi & Bayar Rp79.000
+                    </button>
+                </form>
+
+                <!-- Success State -->
+                <div id="checkout-success" class="hidden text-center py-4">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                    </div>
+                    <h4 class="font-display font-black text-xl text-navy mb-2">Pesanan Berhasil Dibuat! 🎉</h4>
+                    <p id="checkout-summary" class="text-slate-600 text-sm mb-5 leading-relaxed"></p>
+                    <button onclick="closeCheckoutModal()" class="px-6 py-2.5 rounded-full bg-navy text-white font-bold text-sm hover:bg-slate-800 transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Countdown Timer (2 Hours)
+        let totalSeconds = 2 * 3600;
+        function updateTimer() {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById('timer-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('timer-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('timer-seconds').textContent = String(seconds).padStart(2, '0');
+
+            if (totalSeconds > 0) totalSeconds--;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Checkout Modal Logic
+        const modal = document.getElementById('checkout-modal');
+        const form = document.getElementById('checkout-form');
+        const successBox = document.getElementById('checkout-success');
+        const summaryText = document.getElementById('checkout-summary');
+
+        function openCheckoutModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            form.classList.remove('hidden');
+            successBox.classList.add('hidden');
+            form.reset();
+        }
+
+        function closeCheckoutModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside card
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeCheckoutModal();
+        });
+
+        // Handle Checkout Form Submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+
+            summaryText.innerHTML = `Terima kasih, <strong>${name}</strong>!<br>Instruksi pembayaran via <strong>${payment}</strong> sebesar <strong>Rp79.000</strong> telah dikirim ke <strong>${email}</strong> beserta WhatsApp Anda.`;
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
